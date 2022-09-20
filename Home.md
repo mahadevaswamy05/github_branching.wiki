@@ -1,30 +1,80 @@
 ****Soft Constraints**** 
 
-Constraints declared with the keyword soft is called as soft constraints.  
-If any conflict between class constraint and inline constraint leads to a randomization failure, From this, it is clear that it is not possible to override the class constraint by using inline constraint. So some test-case demand overrides the constraints, this can be done by using a soft keyword in class constraint.   
+Constraints declared with the keyword soft are called as soft constraints.  
+If any conflict between class constraint and inline constraint leads to a randomization failure, it is clear that it is not possible to override the class constraint by using inline constraint. So some test-case demand overrides the constraints, this can be done by using a soft keyword in class constraint.   
 
 * **Syntax**  
 `constraint constraint_name { soft variable_name > range ; }`  
 
 * **Example**  
- 
-            class pack;  
-            rand bit [0:3]a,b;   
-            constraint addr_a{soft a>10;}
-            endclass
-  
-            module test_1;
-            initial begin
-            pack pkh;
-            pkh= new;
-            for(int i =0; i<5;i++)
-            begin
-            void'(pkh.randomize() with {a>10;});
-            $display("a=%0d value =%0d",i,pkh.a);
-            end
-            end
-            endmodule  
+for a better understanding purpose, we are executing the two codes.
+      
+First Let's take an example for a better understanding of the normal constraints without using soft constraint
 
+        class pack;
+        rand bit [0:3]a;
+        constraint addr_a{a>5;}
+        endclass
+
+       module soft_without_conflict;
+
+       pack pkh;
+       initial begin
+
+       pkh = new;
+       $display("without using soft constraint output");
+       for(int i =0; i<5;i++)
+       begin
+       void'(pkh.randomize());
+
+       $display("\n \t a=%0d value =%0d",i,pkh.a);
+       end
+       pkh = new;
+       $display("\n \t output of without conflict");
+       for(int i =0; i<5;i++)
+       begin
+       void'(pkh.randomize()with {a<10;});
+       $display("\n \t a=%0d value =%0d",i,pkh.a); 
+       end
+       end
+       endmodule   
+
+In the above example, we took a class name as pack which has an object pkh. the class has a constraint name called addr_a in that constraint is displayed from  0 to 5 value. and inside the module we are using inline constraint it will display from 0 to 10 values but we are using here inline constraint so This Constraint addr_a will be overridden.   
+
+* **Output Snap**  
+
+
+Let's take an example for a better understanding of the Soft constraint  
+
+          class pack;
+          rand bit [0:3]a;
+          constraint addr_a{a>5;}
+          endclass 
+
+          module soft_with_conflict;
+          pack pkh;
+          initial begin
+
+          pkh = new;
+          $display("output of soft with conflict ");
+          for(int i =0; i<5;i++)
+          begin
+          void'(pkh.randomize()with {a<5;});
+          $display("\n \t a=%0d value =%0d",i,pkh.a);
+          end
+          pkh = new;
+          $display("\n \t using soft constraint to solve conflict issue");
+          for(int i =0; i<5;i++)
+          begin
+          void'(pkh.randomize()with {soft a<10;});
+
+          $display("\n \t a=%0d value =%0d",i,pkh.a);
+          end
+          end
+          endmodule  
+In the above example, we took a class name as pack which has an object pkh. the class has a constraint name called addr_a in that constraint is displayed from  0 to 5 value. and inside the module we are using inline constraint it will display from 5 to 0 values here the conflict will occur so to resolve the conflict we are using a soft constraint. and it displays the value from 10 to 0 values.  
+
+  
 
 ***
 
