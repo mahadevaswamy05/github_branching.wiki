@@ -33,7 +33,46 @@ By default all the constraints will be enabled, during the randomization constra
 
 constraint_mode(1) means constraint block is enabled  
 constraint_mode(0) means constraint block is disabled  
-The default value of constraint_mode is 1, i.e enabled once the constraint block is disabled, it is required to make constraint_mode(1) enable back the constraint block.  
+The default value of constraint_mode is 1, i.e enabled once the constraint block is disabled, it is required to make constraint_mode(1) enable back the constraint block. 
+
+* **Synatx:**  
+object_hanlde.constraint_block_name.constraint_mode(enable);   
+enable == 1, constraint block enable  
+enable == 0, constraint block disable   
+
+
+* **Example**  
+
+            class packet;
+            rand  bit [3:0] data;
+            constraint data_range { data inside {5,10,15}; }
+            endclass
+
+            module constraint_mode;
+            packet pkt = new();
+            initial begin
+
+           $display("If constraint is mode is 1 it will display the 5,10,15");
+           $display("If constraint is mode is 0 it will display the random values");
+
+           $display("\t Before Constraint disable");
+           $display("\t Value of constraint mode = %0d",pkt.data_range.constraint_mode());
+           void'( pkt.randomize());
+           $display("\tdata = %0d",pkt.data);
+
+           pkt.data_range.constraint_mode(0);
+
+           $display("After Constraint disable");
+           $display("Value of constraint mode = %0d",pkt.data_range.constraint_mode());
+
+           repeat(5) begin
+           void'(pkt.randomize());
+           $display("\tdata = %0d",pkt.data);
+           end
+           end
+           endmodule  
+
+
  
 
 
