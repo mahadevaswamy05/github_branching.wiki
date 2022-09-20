@@ -27,6 +27,18 @@ constraint constraint_name { soft variable_name > range ; }
 
 
 
+****Disable constraint****  
+Constraints in a class can be disabled using the **constraint_mode** method  
+By default all the constraints will be enabled, during the randomization constraint user will not consider the disabled constraints.  
+
+constraint_mode(1) means constraint block is enabled  
+constraint_mode(0) means constraint block is disabled  
+The default value of constraint_mode is 1, i.e enabled once the constraint block is disabled, it is required to make constraint_mode(1) enable back the constraint block.  
+ 
+
+
+
+
 
 
 
