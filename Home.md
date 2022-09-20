@@ -71,10 +71,11 @@ Let's take an example for a better understanding of the Soft constraint
           $display("\n \t a=%0d value =%0d",i,pkh.a);
           end
           end
-          endmodule  
-In the above example, we took a class name as pack which has an object pkh. the class has a constraint name called addr_a in that constraint is displayed from  0 to 5 value. and inside the module we are using inline constraint it will display from 5 to 0 values here the conflict will occur so to resolve the conflict we are using a soft constraint. and it displays the value from 10 to 0 values.  
+          endmodule 
+ 
+In the above example, we took a class name as pack which has an object pkh. the class has a constraint name called addr_a in that constraint as to be displayed from  0 to 5 value but it was not displaying anything. and inside the module we are using inline constraint the is also not displaying anything because here the conflict will occur so resolve this conflict we are using a soft constraint. and it displays the value from 10 to 0 values.  
 
-  
+*  **Output Snap**
 
 ***
 
@@ -88,9 +89,9 @@ constraint_mode(0) means constraint block is disabled
 The default value of constraint_mode is 1, i.e enabled once the constraint block is disabled, it is required to make constraint_mode(1) enable back the constraint block. 
 
 * **Synatx:**  
-object_hanlde.constraint_block_name.constraint_mode(enable);   
-enable == 1, constraint block enable  
-enable == 0, constraint block disable   
+`object_hanlde.constraint_block_name.constraint_mode(enable);`     
+enable == 1, constraint block enable    
+enable == 0, constraint block disable     
 
 
 * **Example**  
@@ -124,7 +125,7 @@ enable == 0, constraint block disable
            end
            endmodule   
 
-Code explainu
+In the above example, we took a class name as packet which has an object pkh. the class has a constraint name called addr_a in that constraint is displayed from 0 to 5 value. 
 
  
 
