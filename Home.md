@@ -39,12 +39,11 @@ First Let's take an example for a better understanding of the normal constraints
        end
        endmodule   
 
-In the above example, we took a class name as pack which has an object pkh. the class has a constraint name called addr_a in that constraint is displayed from  0 to 5 value. and inside the module we are using inline constraint it will display from 0 to 10 values but we are using here inline constraint so  Constraint addr_a will be overridden.   
+In the above example, we took a class name as pack which has an object pkh. the class has a constraint name called addr_a in that constraint is displayed from  0 to 5 value. and inside the module we are using inline constraint it will display from 0 to 10 values but we are using here inline constraint so This Constraint addr_a will be overridden.   
 
 * **Output Snap**   
-![Untitled Diagram drawio (10)](https://user-images.githubusercontent.com/106074838/191422207-28ddc66b-7969-4c12-a921-f2d2f1404339.png) 
+![Untitled Diagram drawio (10)](https://user-images.githubusercontent.com/106074838/191422207-28ddc66b-7969-4c12-a921-f2d2f1404339.png)
 
-In the above output, the first 5 iterations are used normal constraints given the output from 5 to 15 and inside the module we are using inline constraints for another 5 iterations now only inline constraint is executed and given the output from 10 to 0.        
 
 
 Let's take an example for a better understanding of the Soft constraint  
@@ -81,8 +80,6 @@ In the above example, we took a class name as pack which has an object pkh. the 
 *  **Output Snap**  
 ![Untitled Diagram drawio (11)](https://user-images.githubusercontent.com/106074838/191422256-df39ba5d-6307-4c77-a79a-08cd4f814c11.png)
 
-In the above output, for the first 5 iterations, we used normal constraints so the output is 0 because we were using 2 constraints both are the same expressions that is the region Conflict has occurred. and for solving this conflict issue we are using soft constraints to execute the constraint we got the output values from 10 to zero.   
- 
 
 ***
 
@@ -141,9 +138,7 @@ In the above example, we took a class name as packet which has an object pkt. th
 
 ![Untitled Diagram drawio](https://user-images.githubusercontent.com/106074838/191422774-ad3860d7-13a8-4f60-b226-e9e810679f6b.png)  
 
-In the above output, If constraint mode is 1 it displays the 5,10,15 otherwise if constraint mode is 0 it displays the other numbers.   
-
-
+In the above output, If randomization mode is 1 it displays random data after than were disable the randomization after disabling 
 
 
 ***
