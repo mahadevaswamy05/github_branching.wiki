@@ -138,7 +138,7 @@ In the above example, we took a class name as packet which has an object pkt. th
 
 ![Untitled Diagram drawio](https://user-images.githubusercontent.com/106074838/191422774-ad3860d7-13a8-4f60-b226-e9e810679f6b.png)  
 
-In the above output, If constraint mode is 1 it displays 5,10,15 after that disabled the constraint using constraint mode is 0 then it displays the random values.   
+In the above output, If constraint mode is 1 it displays 5,10,15 and disabled the constraint using constraint mode is 0 then it displays the any random values.   
 
 
 ***
@@ -215,7 +215,7 @@ we were declaring the output 0 to 5 variations, in that 0 to 3, enable randomiza
 **Output snap**   
 ![Untitled Diagram drawio (12)](https://user-images.githubusercontent.com/106074838/191422847-50352caa-f6f3-4e0e-83cd-4c99b4e41031.png)
 
-In the above output, 
+In the above output, using Randomization mode is 1 to enable the randomization, then it will display the random data . using randomization mode is 0 to disable the randomization, then it display the zero or previous randomization data. In our output snap, iterations from 0 to 3 both randomization enable and disable  is happening and iteration 4 only randomization disable is happening.     
 
 ***
 
@@ -252,11 +252,12 @@ Let's take an example for a better understanding of the randcase
      end
      endmodule  
 
-In the above example we were using randcase, if its expressions match it displays. Each call to **randcase** retrieves one random number in the range 0f 0 to the sum of the weights. the weights are then selected in declaration order of small random numbers corresponding to the first (top) weight statements. 
+In the above example, we were using randcase, if its expressions match it displays. Each call to **randcase** retrieves one random number in the range of 0 to the sum of the weights. the weights are then selected in declaration order of small random numbers corresponding to the first (top) weight statements. 
 
-**output snap**  
+**Output snap**  
 ![Untitled Diagram drawio (13)](https://user-images.githubusercontent.com/106074838/191423224-4f4560e1-ac94-4808-93e2-e595ae21aa44.png)
   
+In the above output, using randcase to generating the 0 to 3 values if 
 
 
 
