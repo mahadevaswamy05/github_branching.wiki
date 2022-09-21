@@ -73,7 +73,7 @@ Let's take an example for a better understanding of the Soft constraint
           end
           endmodule 
  
-In the above example, we took a class name as pack which has an object pkh. the class has a constraint name called addr_a in that constraint as to be displayed from  0 to 5 value but it was not displaying anything. and inside the module we are using inline constraint the is also not displaying anything because here the conflict will occur so resolve this conflict we are using a soft constraint. and it displays the value from 10 to 0 values.  
+In the above example, we took a class name as pack which has an object pkh. the class has a constraint name called addr_a in that constraint as to be displayed from  0 to 5 value but it's not displaying anything. and inside the module we are using inline constraint the is also not displaying anything because here the conflict will occur so resolve this conflict we are using a soft constraint. and it displays the value from 10 to 0 values.  
 
 *  **Output Snap**
 
@@ -81,6 +81,7 @@ In the above example, we took a class name as pack which has an object pkh. the 
 
 
 ****Disable constraint****  
+
 Constraints in a class can be disabled using the **constraint_mode** method  
 By default all the constraints will be enabled, during the randomization constraint user will not consider the disabled constraints.  
 
@@ -95,6 +96,8 @@ enable == 0, constraint block disable
 
 
 * **Example**  
+
+Let's take an example for a better understanding of the disabled Constraint     
 
             class packet;
             rand  bit [3:0] data;
@@ -125,7 +128,108 @@ enable == 0, constraint block disable
            end
            endmodule   
 
-In the above example, we took a class name as packet which has an object pkh. the class has a constraint name called addr_a in that constraint is displayed from 0 to 5 value. 
+In the above example, we took a class name as packet which has an object pkt. the class has a constraint name called data_range in that constraint will be displayed 5, 10, 15. constraint mode is enabled (1) it displays the values 5, 10, and 15 and if constraint mode is disabled (0) it displays any values.    
+
+* **Output snap**  
+
+
+
+
+***
+
+**Disable randomization**  
+
+The rand_mode() method is used to disable the randomization of a variable declared with the rand/randc keyword.   
+    
+   rand_mode(1) means randomization enabled  
+   rand_mode(0) means randomization disabled  
+   The default value of rand_mode is 1, i.e enabled  
+    
+Once the randomization is disabled, it is required to make rand_mode(1) enable back the randomization
+rand_mode can be called as SystemVerilog method, the randomization enables/disable status of a variable can be obtained by calling variable.rand_mode().  
+the rand_mode method returns 1 if randomization is enabled else returns 0  
+
+* **Syntax**  
+
+`object_hanlde.variable_name.rand_mode(enable);`  
+//enable = 1, randomization enable  
+//enable = 0, randomization disable   
+
+* **Example**  
+
+Let's take an example for a better understanding of the disable randomization   
+
+      class packet;
+      rand bit [2:0]data1;
+      randc bit [1:0]data2;
+      int state;
+      function rand_mode1(int a);
+      if(a==0)
+      begin
+        rand_mode(a);
+        state = a;
+      end
+      else if(a==1)
+      begin
+        rand_mode(a);
+        state = a;
+     end
+     endfunction
+     endclass
+
+     module randomization_mode;
+     packet pkt = new();
+     int c;
+     initial begin
+     $display("Before Randomization data1 = %0d data2= %0d",pkt.data1,pkt.data2);
+
+     if(pkt.data1.rand_mode())
+     if (pkt.data2.rand_mode())
+        pkt.state = 1;
+        $display("randomization of all variables are enabled");
+
+        for(int i = 0;i<5;i++)
+        begin
+          c = pkt.randomize();
+          $display("[%0d] After enable the randomizations data1 =%0d, data2 = %0d",i,pkt.data1,pkt.data2);
+          $display("[%0d] state = %0d",i,pkt.state);
+          if(i==3)
+          begin
+            pkt.rand_mode1(0);
+            $display("[%0d] state = %0d",i,pkt.state);
+          end
+          $display("[%0d] After disable in the randomization data1 =%0d, data2 = %0d",i,pkt.data1,pkt.data2);
+        end
+      end
+     endmodule  
+
+**Output snap**   
+
+
+
+
+
+
+***
+
+**randcase**   
+
+
+
+ 
+
+
+
+
+ 
+
+
+
+
+
+
+  
+ 
 
  
 
