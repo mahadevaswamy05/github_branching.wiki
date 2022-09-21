@@ -1,7 +1,7 @@
 ****Soft Constraints**** 
 
 Constraints declared with the keyword soft are called as soft constraints.  
-If any conflict between class constraint and inline constraint leads to a randomization failure, it is clear that it is not possible to override the class constraint by using inline constraint. So some test-case demand overrides the constraints, this can be done by using a soft keyword in class constraint.   
+If any conflict between class constraint and inline constraint leads to a randomization failure, it is clear that it is not possible to override the class constraint by using an inline constraint. So some test-case demand overrides the constraints, this can be done by using a soft keyword in class constraint.   
 
 * **Syntax**  
 `constraint constraint_name { soft variable_name > range ; }`  
@@ -44,6 +44,7 @@ In the above example, we took a class name as pack which has an object pkh. the 
 * **Output Snap**   
 ![Untitled Diagram drawio (10)](https://user-images.githubusercontent.com/106074838/191422207-28ddc66b-7969-4c12-a921-f2d2f1404339.png)
 
+In the above example, in the starting 5 iterations normal constraint are execute so it display the value from 5 to 15  and another 5 iterations inline constraint is executed so it display the value from 10 to 0.    
 
 
 Let's take an example for a better understanding of the Soft constraint  
@@ -80,6 +81,7 @@ In the above example, we took a class name as pack which has an object pkh. the 
 *  **Output Snap**  
 ![Untitled Diagram drawio (11)](https://user-images.githubusercontent.com/106074838/191422256-df39ba5d-6307-4c77-a79a-08cd4f814c11.png)
 
+In the above example, in the starting 5 iterations normal constraint are executed so it displaying the value zero because in the inside code already conflict was occured. another 5 iterations using soft constraint to executing the code, it display the value from 10 to 0.  
 
 ***
 
@@ -257,7 +259,9 @@ In the above example, we were using randcase, if its expressions match it displa
 **Output snap**  
 ![Untitled Diagram drawio (13)](https://user-images.githubusercontent.com/106074838/191423224-4f4560e1-ac94-4808-93e2-e595ae21aa44.png)
   
-In the above output, using randcase to generating the 0 to 3 values if 
+In the above output, using randcase to generate the 0 to 3 values if any expressions is match it displays outputs.  
+In the above-output snap, the sum of all weights is 7; therefore, the probability of taking the first branch is (1/7) i.e. 0.142.
+The probability of taking the second is (2/7) i.e. 0.285, and the probability of taking the third is (3/7) i.e. 0.428. Each call to the randcase statement will return a random number in the range from 0 to 3.  
 
 
 
