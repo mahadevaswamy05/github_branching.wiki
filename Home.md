@@ -141,7 +141,7 @@ In the above example, we took a class name as packet which has an object pkt. th
 
 ![Untitled Diagram drawio](https://user-images.githubusercontent.com/106074838/191422774-ad3860d7-13a8-4f60-b226-e9e810679f6b.png)  
 
-In the above output, 
+In the above output, If constraint mode is 1 it displays the 5,10,15 otherwise if constraint mode is 0 it displays the other numbers.   
 
 
 
