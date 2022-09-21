@@ -41,7 +41,9 @@ First Let's take an example for a better understanding of the normal constraints
 
 In the above example, we took a class name as pack which has an object pkh. the class has a constraint name called addr_a in that constraint is displayed from  0 to 5 value. and inside the module we are using inline constraint it will display from 0 to 10 values but we are using here inline constraint so This Constraint addr_a will be overridden.   
 
-* **Output Snap**  
+* **Output Snap**   
+![Untitled Diagram drawio (10)](https://user-images.githubusercontent.com/106074838/191422207-28ddc66b-7969-4c12-a921-f2d2f1404339.png)
+
 
 
 Let's take an example for a better understanding of the Soft constraint  
@@ -75,7 +77,9 @@ Let's take an example for a better understanding of the Soft constraint
  
 In the above example, we took a class name as pack which has an object pkh. the class has a constraint name called addr_a in that constraint as to be displayed from  0 to 5 value but it's not displaying anything. and inside the module we are using inline constraint the is also not displaying anything because here the conflict will occur so resolve this conflict we are using a soft constraint. and it displays the value from 10 to 0 values.  
 
-*  **Output Snap**
+*  **Output Snap**  
+![Untitled Diagram drawio (11)](https://user-images.githubusercontent.com/106074838/191422256-df39ba5d-6307-4c77-a79a-08cd4f814c11.png)
+
 
 ***
 
@@ -131,6 +135,8 @@ Let's take an example for a better understanding of the disabled Constraint
 In the above example, we took a class name as packet which has an object pkt. the class has a constraint name called data_range in that constraint will be displayed 5, 10, 15. constraint mode is enabled (1) it displays the values 5, 10, and 15 and if constraint mode is disabled (0) it displays any values.    
 
 * **Output snap**  
+
+![Untitled Diagram drawio](https://user-images.githubusercontent.com/106074838/191422774-ad3860d7-13a8-4f60-b226-e9e810679f6b.png)  
 
 
 
@@ -203,9 +209,12 @@ Let's take an example for a better understanding of the disable randomization
       end
      endmodule  
 
-**Output snap**   
 In the above example, we took a class name as packet which has an object pkt. inside the class, we are declaring a function name called rand_mode1 which has the variable is state. if state = 1 randomization enabled, state = 0 randomization disabled.  
 we were declaring the output 0 to 5 variations, in that 0 to 3, enable randomization and disable randomization both randomization has happened. and remaining 4 & 5 variations only randomization happens.   
+
+**Output snap**   
+![Untitled Diagram drawio (12)](https://user-images.githubusercontent.com/106074838/191422847-50352caa-f6f3-4e0e-83cd-4c99b4e41031.png)
+
 
 ***
 
@@ -245,6 +254,9 @@ Let's take an example for a better understanding of the randcase
 In the above example we were using randcase, if its expressions match it displays. Each call to **randcase** retrieves one random number in the range 0f 0 to the sum of the weights. the weights are then selected in declaration order of small random numbers corresponding to the first (top) weight statements. 
 
 **output snap**  
+![Untitled Diagram drawio (13)](https://user-images.githubusercontent.com/106074838/191423224-4f4560e1-ac94-4808-93e2-e595ae21aa44.png)
+  
+
 
 
 
