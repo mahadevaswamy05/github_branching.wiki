@@ -204,11 +204,8 @@ Let's take an example for a better understanding of the disable randomization
      endmodule  
 
 **Output snap**   
-
-
-
-
-
+In the above example, we took a class name as packet which has an object pkt. inside the class, we are declaring a function name called rand_mode1 which has the variable is state. if state = 1 randomization enabled, state = 0 randomization disabled.  
+we were declaring the output 0 to 5 variations, in that 0 to 3, enable randomization and disable randomization both randomization has happened. and remaining 4 & 5 variations only randomization happens.   
 
 ***
 
@@ -222,7 +219,7 @@ The probability of selecting an item is derived by the division of that item's w
 **Syntax**  
 
 `randcase`  
-`item : statement`    
+`item: statement`    
  `endcase`   
 
 **Example**  
@@ -244,6 +241,8 @@ Let's take an example for a better understanding of the randcase
      end
      end
      endmodule  
+
+In the above example we were using randcase, if its expressions match it displays. Each call to **randcase** retrieves one random number in the range 0f 0 to the sum of the weights. the weights are then selected in declaration order of small random numbers corresponding to the first (top) weight statements. 
 
 **output snap**  
 
