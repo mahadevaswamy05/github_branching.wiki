@@ -138,7 +138,7 @@ In the above example, we took a class name as packet which has an object pkt. th
 
 ![Untitled Diagram drawio](https://user-images.githubusercontent.com/106074838/191422774-ad3860d7-13a8-4f60-b226-e9e810679f6b.png)  
 
-In the above output, If randomization mode is 1 it displays random data after than were disable the randomization after disabling 
+In the above output, If constraint mode is 1 it displays 5,10,15 after that disabled the constraint using constraint mode is 0 then it displays the random values.   
 
 
 ***
@@ -215,6 +215,7 @@ we were declaring the output 0 to 5 variations, in that 0 to 3, enable randomiza
 **Output snap**   
 ![Untitled Diagram drawio (12)](https://user-images.githubusercontent.com/106074838/191422847-50352caa-f6f3-4e0e-83cd-4c99b4e41031.png)
 
+In the above output, 
 
 ***
 
