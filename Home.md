@@ -45,9 +45,10 @@ In the above example, we took a class name as pack which has an object pkh. the 
 ![Untitled Diagram drawio (10)](https://user-images.githubusercontent.com/106074838/191422207-28ddc66b-7969-4c12-a921-f2d2f1404339.png)
 
 In the above example, in the starting 5 iterations normal constraint are execute so it display the value from 5 to 15  and another 5 iterations inline constraint is executed so it display the value from 10 to 0.    
-GitHub lab file link:
 
-GitHub log file link:
+**GitHub lab file link:**
+
+**GitHub log file link:**
 
 
 Let's take an example for a better understanding of the Soft constraint  
@@ -87,9 +88,10 @@ In the above example, we took a class name as pack which has an object pkh. the 
 In the above example, in the starting 5 iterations normal constraint are executed so it displaying the value zero because in the inside code already conflict was occured. another 5 iterations using soft constraint to executing the code, it display the value from 10 to 0.  
 
 
-GitHub lab file link:
+**GitHub lab file link**
 
-GitHub log file link:
+**GitHub log file link**
+
 ***
 
 
@@ -149,9 +151,10 @@ In the above example, we took a class name as packet which has an object pkt. th
 
 In the above output, If constraint mode is 1 it displays 5,10,15 and disabled the constraint using constraint mode is 0 then it displays the any random values.   
 
-GitHub lab file link:
+**GitHub lab file link**
 
-GitHub log file link:
+**GitHub log file link**
+
 ***
 
 **Disable randomization**  
@@ -228,9 +231,10 @@ we were declaring the output 0 to 5 variations, in that 0 to 3, enable randomiza
 
 In the above output, using Randomization mode is 1 to enable the randomization, then it will display the random data . using randomization mode is 0 to disable the randomization, then it display the zero or previous randomization data. In our output snap, iterations from 0 to 3 both randomization enable and disable  is happening and iteration 4 only randomization disable is happening.     
 
-GitHub lab file link:
+**GitHub lab file link**
 
-GitHub log file link:
+**GitHub log file link**
+
 ***
 
 **randcase**   
@@ -274,10 +278,11 @@ In the above example, we were using randcase, if its expressions match it displa
 In the above output, using randcase to generate the 0 to 3 values if any expressions is match it displays outputs.  
 In the above-output snap, the sum of all weights is 7; therefore, the probability of taking the first branch is (1/7) i.e. 0.142.
 The probability of taking the second is (2/7) i.e. 0.285, and the probability of taking the third is (3/7) i.e. 0.428. Each call to the randcase statement will return a random number in the range from 0 to 3.  
+  
 
-GitHub lab file link:
+**GitHub lab file link**
 
-GitHub log file link:
+**GitHub log file link**
 
 
 
