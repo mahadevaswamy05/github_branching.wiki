@@ -74,7 +74,17 @@ At the beginning of the address frame, the master device initiates a START condi
          fig:4  for the Timing Diagram with Start Conditions 
 
 ***
+I2C - Protocol - **Timing Diagram with Address Frame**  
 
+Each I2C slave device has an associated I2C address. When the master device wants to communicate with a particular device it uses its device address to send or receive data in the following I2C frames. The I2C address consists of 7 bits and devices on the I2C should have a unique address on the bus. A 7-bit address would normally imply 2^7 (or 128) unique addresses. However, there are several reserved I2C addresses that limit the number of possible devices. The address is sent with the SDA as the data and SCL as the serial clock. With this information, you should be able to read through the I2C communication of a device and understand what is being sent back and forth between the master device and the slave device.
+
+    
+  
+![Untitled Diagram drawio (25)](https://user-images.githubusercontent.com/106074838/215315901-c572b600-b9f8-4ef6-b960-85eb4b15092f.png)
+
+  fig:5  for the Timing Diagram with Address Frame
+
+***
 
 I2C - Protocol - **Timing Diagram with Read/Write Condition**
  
@@ -86,7 +96,7 @@ Following the address is the read–write a bit. If this bit is 1, then the mast
 ![Untitled Diagram drawio (23)](https://user-images.githubusercontent.com/106074838/215315101-a16a6b32-debc-469c-a0e0-4525e6c0fe85.png)
 
 
-  fig:5  for the Timing Diagram with Read/Write Condition 
+  fig:6  for the Timing Diagram with Read/Write Condition 
 
 
 ***
@@ -100,7 +110,7 @@ After any byte of communication between the master device and the slave device, 
 
   
   
-      fig:6  for the Timing Diagram With Address ACK
+      fig:7  for the Timing Diagram With Address ACK
   
 
 ***
@@ -115,7 +125,7 @@ The address frame is followed by one or more data frames. These frames are sent 
 
 
 
-       fig:7  for the Timing Diagram With Data Frame  
+       fig:8  for the Timing Diagram With Data Frame  
   
   
 ***
@@ -130,7 +140,7 @@ After the data byte is transferred, there is another ACK. If the data byte is wr
 
   
   
-            fig:8  for the Timing Diagram With Data Frame with ACK 
+            fig:9  for the Timing Diagram With Data Frame with ACK 
   
    
 
@@ -146,7 +156,7 @@ This is the basic setup for any I2C communication between the master device and 
 ![data_frame_stop](https://user-images.githubusercontent.com/106074838/215314854-015f69aa-cb76-4182-b1d0-049c0dd9202d.png)
  
   
-            fig:8  for the Timing Diagram with STOP  
+            fig:10  for the Timing Diagram with STOP  
 
   
   
