@@ -6,7 +6,7 @@ The Serial data line (SDA) pins are used by the I2C module to control the I2c bu
 **SCL**  
 The Serial clock line(SCL) is used to synchronize all data transfers over the I2C bus. 
 
-They are both bi-directional and assure the communication between the network devices through the SDA and SCL signals(fig 1). as can be observed, the communication signals are characterized by the start bit, the 7 bits(b6-b0) I2c Device address, the RD/nWR bit associated with a master-slave read or write operations signaling, the ACKNOWLEDGE bit, the 8(D7..D0) data bits and the STOP bit.  
+They are both bi-directional and assure the communication between the network devices through the SDA and SCL signals. as can be observed, the communication signals are characterized by the start bit, the 7 bits(b6-b0) I2c Device address, the RD/nWR bit associated with a master-slave read or write operations signaling, the ACKNOWLEDGE bit, the 8(D7..D0) data bits and the STOP bit.  
 
 SCL Signal is an explicit clock signal on which the communication synchronizes and is imposed by the master unit. when the slave unit is not able to follow the clock rate given by the master a mechanism clock stretching is activated on the slave level.   
 
