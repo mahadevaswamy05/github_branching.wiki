@@ -57,17 +57,61 @@ At the beginning of the address frame, the master device initiates a START condi
 
 
 
-         fig :4  for the Timing Diagram with Start Conditions 
+
+         fig:4  for the Timing Diagram with Start Conditions 
 
 
-
+I2C - Protocol - **Timing Diagram with Read/Write Condition**
  
+Following the address is the read–write a bit. If this bit is 1, then the master is asking the slave device to read data from it. If this bit is 0, then the master is asking to write data to the slave device.  
 
 
+  
+  
+
+  fig:5  for the Timing Diagram with Read/Write Condition 
 
 
+I2C Protocol - **Timing Diagram With Address ACK**   
 
+After any byte of communication between the master device and the slave device, one more bit is used to verify the communication was successful. At the end of the address byte communication, the slave device pulls down the SDA during the SCL pulse to indicate that it understood that it was being contacted by the master. This is known as an ACK or acknowledge bit. If this bit is high, then no slave device understood that it was being contacted and the communication was unsuccessful. If the bit is high, this is known as a NACK and there was no acknowledged bit.   
 
+  
+  
+  
+      fig:6  for the Timing Diagram With Address ACK
+  
 
+I2C -Protocol - **Timing Diagram with Data Frame**
 
+The address frame is followed by one or more data frames. These frames are sent one byte at a time.
+
+  
+  
+       fig:7  for the Timing Diagram With Data Frame  
+  
+  
+I2C -Protocol - **Timing Diagram with data frame ACK**  
+
+After the data byte is transferred, there is another ACK. If the data byte is written to the device, then the slave device pulls the SDA low to ACK the transfer. If the data byte is a read from the device, the master pulls the SDA is low for an ACK to acknowledge the receipt of the data.  
+
+  
+  
+  
+            fig:8  for the Timing Diagram With Data Frame with ACK 
+  
+   
+  
+I2C -Protocol - **Timing Diagram with STOP**  
+
+After the communication is completed, the master issues an I2C STOP condition. SCL is first released and then SDA is released. This is the master indicating that the communication is completed and the I2C bus is released.
+This is the basic setup for any I2C communication between the master device and the slave device. Communication may be comprised of more than on byte of data, and it may take a write and a read from the device to read any given device register.
+  
+  
+  
+            fig:8  for the Timing Diagram with STOP  
+
+  
+  
+  
 
