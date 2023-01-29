@@ -57,9 +57,11 @@ I2C - Protocal - **Timing Diagram with Start Condition**
 
 At the beginning of the address frame, the master device initiates a START condition. First, the master device pulls SDA low, and then it pulls SCL low for the START. This allows the master device to claim the bus without contention from other master devices on the bus.  
 
+    
+
+![start_condition](https://user-images.githubusercontent.com/106074838/215314900-fb31f8a2-32a7-4b0f-b504-e6cfac15f77e.png)
   
-
-
+  
 
          fig:4  for the Timing Diagram with Start Conditions 
 
@@ -70,8 +72,8 @@ Following the address is the read–write a bit. If this bit is 1, then the mast
 
 
   
-  
-![start_condition](https://user-images.githubusercontent.com/106074838/215314734-dcf82c9e-216d-455f-96ef-c871c8bdbd00.png)
+ 
+![Untitled Diagram drawio (23)](https://user-images.githubusercontent.com/106074838/215315101-a16a6b32-debc-469c-a0e0-4525e6c0fe85.png)
 
 
   fig:5  for the Timing Diagram with Read/Write Condition 
