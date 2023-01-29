@@ -47,6 +47,8 @@ I2C - Protocol - **Timing Diagram**
  The I2C protocol is broken up into frames. Communication starts from the master device with an address frame. The address frame is followed by one or more data frames consisting of one byte. Each frame also has an acknowledge bit to ensure that the slave device or the master device has received communication.
   
 
+![timing diagram](https://user-images.githubusercontent.com/106074838/215314694-1c2c71dc-0135-4bbd-86a4-1611d5ee1671.png)
+
 
           fig:3 for the Timing Diagram 
  
@@ -55,6 +57,7 @@ I2C - Protocal - **Timing Diagram with Start Condition**
 
 At the beginning of the address frame, the master device initiates a START condition. First, the master device pulls SDA low, and then it pulls SCL low for the START. This allows the master device to claim the bus without contention from other master devices on the bus.  
 
+  
 
 
 
@@ -68,6 +71,8 @@ Following the address is the read–write a bit. If this bit is 1, then the mast
 
   
   
+![start_condition](https://user-images.githubusercontent.com/106074838/215314734-dcf82c9e-216d-455f-96ef-c871c8bdbd00.png)
+
 
   fig:5  for the Timing Diagram with Read/Write Condition 
 
@@ -77,6 +82,8 @@ I2C Protocol - **Timing Diagram With Address ACK**
 After any byte of communication between the master device and the slave device, one more bit is used to verify the communication was successful. At the end of the address byte communication, the slave device pulls down the SDA during the SCL pulse to indicate that it understood that it was being contacted by the master. This is known as an ACK or acknowledge bit. If this bit is high, then no slave device understood that it was being contacted and the communication was unsuccessful. If the bit is high, this is known as a NACK and there was no acknowledged bit.   
 
   
+![addr_ack](https://user-images.githubusercontent.com/106074838/215314764-3ef49584-93b7-4530-be09-bb6529c9b045.png)
+
   
   
       fig:6  for the Timing Diagram With Address ACK
@@ -88,6 +95,10 @@ The address frame is followed by one or more data frames. These frames are sent 
 
   
   
+![data_frame](https://user-images.githubusercontent.com/106074838/215314838-27075850-4b5d-48fa-8b0d-11b1c29f9e9e.png)
+
+
+
        fig:7  for the Timing Diagram With Data Frame  
   
   
@@ -95,7 +106,10 @@ I2C -Protocol - **Timing Diagram with data frame ACK**
 
 After the data byte is transferred, there is another ACK. If the data byte is written to the device, then the slave device pulls the SDA low to ACK the transfer. If the data byte is a read from the device, the master pulls the SDA is low for an ACK to acknowledge the receipt of the data.  
 
-  
+    
+
+  ![data_frame ack](https://user-images.githubusercontent.com/106074838/215314779-d6d23f66-6ab6-41ed-befb-a6dba3f764b2.png)
+
   
   
             fig:8  for the Timing Diagram With Data Frame with ACK 
@@ -107,7 +121,10 @@ I2C -Protocol - **Timing Diagram with STOP**
 After the communication is completed, the master issues an I2C STOP condition. SCL is first released and then SDA is released. This is the master indicating that the communication is completed and the I2C bus is released.
 This is the basic setup for any I2C communication between the master device and the slave device. Communication may be comprised of more than on byte of data, and it may take a write and a read from the device to read any given device register.
   
+   
   
+![data_frame_stop](https://user-images.githubusercontent.com/106074838/215314854-015f69aa-cb76-4182-b1d0-049c0dd9202d.png)
+ 
   
             fig:8  for the Timing Diagram with STOP  
 
